@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kappa-downloader"
+version = "0.1.0"
+description = "Download every video in a YouTube playlist as audio files using yt-dlp."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Playlist Automation", email = "maintainers@example.com"},
+]
+dependencies = [
+    "yt-dlp>=2024.4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4",
+    "ruff>=0.4",
+]
+
+[project.scripts]
+kappa-playlist-to-audio = "kappa_downloader.cli:main"
+
+[tool.pytest.ini_options]
+addopts = "-ra"
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = ["E203", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["kappa_downloader"]
+profile = "black"
