@@ -29,6 +29,12 @@ Run with Python directly:
 python -m kappa_downloader "https://www.youtube.com/playlist?list=YOUR_PLAYLIST"
 ```
 
+To download Radio Kappa specifically, use the following command:
+
+```bash
+kappa-playlist-to-audio "https://www.youtube.com/playlist?list=PLkiIi_Of9LY5DAlCQQa4Ps3jpNbA9YFSb" --output-dir ./downloads
+```
+
 ## Development
 
 Run the test suite with:
